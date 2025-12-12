@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+sqlalchemy
+img2pdf
+pillow
+python-multipart

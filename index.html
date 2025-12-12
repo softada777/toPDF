@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Конвертер изображений в PDF</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        main {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .section {
+            background: #f8fafc;
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid #e2e8f0;
+        }
+
+        h2 {
+            color: #1e293b;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #4f46e5;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #475569;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="file"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #4f46e5;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: #64748b;
+        }
+
+        .btn-secondary:hover {
+            background: #475569;
+        }
+
+        .files-list {
+            margin-top: 20px;
+        }
+
+        .file-item {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .file-info {
+            flex-grow: 1;
+        }
+
+        .file-name {
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .file-date {
+            font-size: 0.9em;
+            color: #64748b;
+            margin-top: 5px;
+        }
+
+        .file-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .download-original {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .download-pdf {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #dc2626;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        .status-message {
+            margin-top: 15px;
+            min-height: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📄 Конвертер изображений в PDF</h1>
+            <p class="subtitle">Загружайте изображения (PNG, JPG, BMP, EPS) и конвертируйте их в PDF</p>
+        </header>
+
+        <main>
+            <div class="section">
+                <h2>📤 Загрузить изображение</h2>
+                <div class="form-group">
+                    <label for="sessionId">ID сессии:</label>
+                    <input type="text" id="sessionId" placeholder="Введите ID сессии (например, user123)" value="user123">
+                </div>
+
+                <div class="form-group">
+                    <label for="fileInput">Выберите изображение:</label>
+                    <input type="file" id="fileInput" accept=".png,.jpg,.jpeg,.bmp,.eps">
+                    <small style="color: #64748b; display: block; margin-top: 5px;">
+                        Поддерживаемые форматы: PNG, JPG, JPEG, BMP, EPS
+                    </small>
+                </div>
+
+                <button class="btn" onclick="uploadFile()">Загрузить и конвертировать</button>
+
+                <div class="status-message" id="uploadStatus"></div>
+            </div>
+
+            <div class="section">
+                <h2>📋 Мои файлы</h2>
+                <div class="form-group">
+                    <label for="sessionIdList">ID сессии для просмотра:</label>
+                    <input type="text" id="sessionIdList" placeholder="Введите ID сессии" value="user123">
+                </div>
+
+                <button class="btn" onclick="loadFiles()">Загрузить список файлов</button>
+                <button class="btn btn-secondary" onclick="clearSession()">Очистить эту сессию</button>
+
+                <div id="filesList" class="files-list">
+                    <div class="loading">Нажмите "Загрузить список файлов"</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:8001';
+
+        async function uploadFile() {
+            const fileInput = document.getElementById('fileInput');
+            const sessionId = document.getElementById('sessionId').value;
+            const statusDiv = document.getElementById('uploadStatus');
+
+            if (!sessionId) {
+                showMessage(statusDiv, 'Введите ID сессии', 'error');
+                return;
+            }
+
+            if (!fileInput.files[0]) {
+                showMessage(statusDiv, 'Выберите файл', 'error');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', fileInput.files[0]);
+
+            try {
+                showMessage(statusDiv, 'Загрузка и конвертация...', 'loading');
+
+                const response = await fetch(`${API_URL}/upload/?session_id=${encodeURIComponent(sessionId)}`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    showMessage(statusDiv, '✅ Файл успешно загружен и сконвертирован в PDF!', 'success');
+                    fileInput.value = '';
+                    // Автоматически обновляем список файлов
+                    document.getElementById('sessionIdList').value = sessionId;
+                    loadFiles();
+                } else {
+                    showMessage(statusDiv, `Ошибка: ${result.detail || 'Неизвестная ошибка'}`, 'error');
+                }
+            } catch (error) {
+                showMessage(statusDiv, `Ошибка соединения: ${error.message}`, 'error');
+            }
+        }
+
+        async function loadFiles() {
+            const sessionId = document.getElementById('sessionIdList').value;
+            const filesListDiv = document.getElementById('filesList');
+
+            if (!sessionId) {
+                filesListDiv.innerHTML = '<div class="error">Введите ID сессии</div>';
+                return;
+            }
+
+            filesListDiv.innerHTML = '<div class="loading">Загрузка списка файлов...</div>';
+
+            try {
+                const response = await fetch(`${API_URL}/files/?session_id=${encodeURIComponent(sessionId)}`);
+
+                if (!response.ok) {
+                    throw new Error('Ошибка загрузки списка файлов');
+                }
+
+                const files = await response.json();
+
+                if (files.length === 0) {
+                    filesListDiv.innerHTML = '<div class="loading">Нет загруженных файлов для этой сессии</div>';
+                    return;
+                }
+
+                let html = '';
+                files.forEach(file => {
+                    const date = new Date(file.uploaded_at).toLocaleString();
+                    html += `
+                        <div class="file-item">
+                            <div class="file-info">
+                                <div class="file-name">${file.original_name}</div>
+                                <div class="file-date">Загружен: ${date}</div>
+                            </div>
+                            <div class="file-actions">
+                                <button class="action-btn download-original" onclick="downloadOriginal('${file.id}')">
+                                    📷 Оригинал
+                                </button>
+                                <button class="action-btn download-pdf" onclick="downloadPDF('${file.id}')">
+                                    📄 PDF
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                filesListDiv.innerHTML = html;
+            } catch (error) {
+                filesListDiv.innerHTML = `<div class="error">Ошибка: ${error.message}</div>`;
+            }
+        }
+
+        function downloadOriginal(fileId) {
+            window.open(`${API_URL}/download/original/${fileId}`, '_blank');
+        }
+
+        function downloadPDF(fileId) {
+            window.open(`${API_URL}/download/pdf/${fileId}`, '_blank');
+        }
+
+        async function clearSession() {
+            const sessionId = document.getElementById('sessionIdList').value;
+            const filesListDiv = document.getElementById('filesList');
+
+            if (!sessionId) {
+                showMessage(filesListDiv, 'Введите ID сессии', 'error');
+                return;
+            }
+
+            if (confirm(`Вы уверены, что хотите очистить все файлы сессии "${sessionId}"?`)) {
+                filesListDiv.innerHTML = '<div class="loading">Очистка... (Примечание: бэкенд не реализует удаление, файлы останутся в БД)</div>';
+            }
+        }
+
+        function showMessage(element, text, type) {
+            element.innerHTML = `<div class="${type}">${text}</div>`;
+        }
+
+        // Загружаем файлы при загрузке страницы
+        document.addEventListener('DOMContentLoaded', () => {
+            loadFiles();
+        });
+    </script>
+</body>
+</html>
