@@ -13,7 +13,7 @@
         }
 
         body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
             min-height: 100vh;
             padding: 20px;
         }
@@ -21,99 +21,123 @@
         .container {
             max-width: 1200px;
             margin: 0 auto;
-            background: white;
+            background: #fefefe;
             border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            box-shadow: 0 15px 35px rgba(139, 195, 74, 0.1),
+                        0 5px 15px rgba(120, 120, 120, 0.05);
             overflow: hidden;
+            border: 1px solid #e0e0e0;
         }
 
         header {
-            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            background: linear-gradient(135deg, #8bc34a 0%, #689f38 100%);
             color: white;
-            padding: 30px;
+            padding: 35px 30px;
             text-align: center;
+            border-bottom: 3px solid #558b2f;
         }
 
         h1 {
-            font-size: 2.5em;
+            font-size: 2.7em;
             margin-bottom: 10px;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
 
         .subtitle {
-            opacity: 0.9;
-            font-size: 1.1em;
+            opacity: 0.95;
+            font-size: 1.15em;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.5;
         }
 
         main {
-            padding: 30px;
+            padding: 35px;
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 30px;
+            gap: 35px;
         }
 
         @media (max-width: 768px) {
             main {
                 grid-template-columns: 1fr;
+                padding: 25px;
             }
         }
 
         .section {
-            background: #f8fafc;
-            border-radius: 15px;
-            padding: 25px;
-            border: 1px solid #e2e8f0;
+            background: #f9fbe7;
+            border-radius: 16px;
+            padding: 28px;
+            border: 1px solid #dcedc8;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            transition: transform 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-3px);
         }
 
         h2 {
-            color: #1e293b;
-            margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #4f46e5;
+            color: #5d4037;
+            margin-bottom: 22px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #8bc34a;
+            font-weight: 600;
+            font-size: 1.5em;
         }
 
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 22px;
         }
 
         label {
             display: block;
-            margin-bottom: 8px;
-            color: #475569;
+            margin-bottom: 9px;
+            color: #5d4037;
             font-weight: 500;
+            font-size: 1.05em;
         }
 
         input[type="text"],
         input[type="file"] {
             width: 100%;
-            padding: 12px 15px;
-            border: 2px solid #cbd5e1;
+            padding: 13px 17px;
+            border: 2px solid #c5e1a5;
             border-radius: 10px;
             font-size: 16px;
-            transition: border-color 0.3s;
+            transition: all 0.3s;
+            background: white;
+            color: #4e342e;
         }
 
         input:focus {
             outline: none;
-            border-color: #4f46e5;
+            border-color: #8bc34a;
+            box-shadow: 0 0 0 3px rgba(139, 195, 74, 0.2);
         }
 
         .btn {
-            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            background: linear-gradient(135deg, #9ccc65 0%, #7cb342 100%);
             color: white;
             border: none;
-            padding: 14px 25px;
+            padding: 15px 28px;
             border-radius: 10px;
             font-size: 16px;
             font-weight: 600;
             cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
+            transition: all 0.3s;
             width: 100%;
-            margin-top: 10px;
+            margin-top: 12px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(124, 179, 66, 0.2);
         }
 
         .btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);
+            box-shadow: 0 6px 18px rgba(124, 179, 66, 0.3);
+            background: linear-gradient(135deg, #aed581 0%, #8bc34a 100%);
         }
 
         .btn:active {
@@ -121,26 +145,34 @@
         }
 
         .btn-secondary {
-            background: #64748b;
+            background: linear-gradient(135deg, #a1887f 0%, #8d6e63 100%);
+            box-shadow: 0 4px 12px rgba(141, 110, 99, 0.2);
         }
 
         .btn-secondary:hover {
-            background: #475569;
+            background: linear-gradient(135deg, #bcaaa4 0%, #a1887f 100%);
+            box-shadow: 0 6px 18px rgba(141, 110, 99, 0.3);
         }
 
         .files-list {
-            margin-top: 20px;
+            margin-top: 25px;
         }
 
         .file-item {
             background: white;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            padding: 15px;
-            margin-bottom: 15px;
+            border: 1px solid #dcedc8;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 18px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            transition: all 0.3s;
+        }
+
+        .file-item:hover {
+            border-color: #9ccc65;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
         }
 
         .file-info {
@@ -149,72 +181,103 @@
 
         .file-name {
             font-weight: 600;
-            color: #1e293b;
+            color: #5d4037;
+            font-size: 1.1em;
         }
 
         .file-date {
             font-size: 0.9em;
-            color: #64748b;
-            margin-top: 5px;
+            color: #8d6e63;
+            margin-top: 6px;
         }
 
         .file-actions {
             display: flex;
-            gap: 10px;
+            gap: 12px;
         }
 
         .action-btn {
-            padding: 8px 15px;
-            border-radius: 6px;
+            padding: 10px 18px;
+            border-radius: 8px;
             border: none;
             cursor: pointer;
             font-weight: 500;
             transition: all 0.2s;
+            font-size: 0.95em;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .download-original {
-            background: #dbeafe;
-            color: #1d4ed8;
+            background: linear-gradient(135deg, #dcedc8 0%, #c5e1a5 100%);
+            color: #33691e;
+            border: 1px solid #aed581;
+        }
+
+        .download-original:hover {
+            background: linear-gradient(135deg, #e8f5e9 0%, #dcedc8 100%);
+            transform: translateY(-2px);
         }
 
         .download-pdf {
-            background: #dcfce7;
-            color: #15803d;
+            background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+            color: #1b5e20;
+            border: 1px solid #81c784;
+        }
+
+        .download-pdf:hover {
+            background: linear-gradient(135deg, #dcedc8 0%, #c5e1a5 100%);
+            transform: translateY(-2px);
         }
 
         .loading {
             text-align: center;
-            padding: 20px;
-            color: #64748b;
+            padding: 25px;
+            color: #8d6e63;
+            font-size: 1.1em;
         }
 
         .error {
-            background: #fee2e2;
-            color: #dc2626;
-            padding: 10px;
-            border-radius: 6px;
-            margin-top: 10px;
+            background: #ffebee;
+            color: #c62828;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 12px;
+            border-left: 4px solid #f44336;
         }
 
         .success {
-            background: #dcfce7;
-            color: #15803d;
-            padding: 10px;
-            border-radius: 6px;
-            margin-top: 10px;
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 12px;
+            border-left: 4px solid #4caf50;
         }
 
         .status-message {
-            margin-top: 15px;
+            margin-top: 18px;
             min-height: 20px;
+        }
+
+        small {
+            color: #8d6e63;
+            display: block;
+            margin-top: 6px;
+            font-size: 0.9em;
+        }
+
+        .icon {
+            font-size: 1.2em;
         }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>📄 Конвертер изображений в PDF</h1>
-            <p class="subtitle">Загружайте изображения (PNG, JPG, BMP, EPS) и конвертируйте их в PDF</p>
+            <h1>🌿 Конвертер изображений в PDF</h1>
+            <p class="subtitle">Загружайте изображения (PNG, JPG, BMP, EPS) и конвертируйте их в PDF онлайн</p>
         </header>
 
         <main>
@@ -228,12 +291,14 @@
                 <div class="form-group">
                     <label for="fileInput">Выберите изображение:</label>
                     <input type="file" id="fileInput" accept=".png,.jpg,.jpeg,.bmp,.eps">
-                    <small style="color: #64748b; display: block; margin-top: 5px;">
+                    <small>
                         Поддерживаемые форматы: PNG, JPG, JPEG, BMP, EPS
                     </small>
                 </div>
 
-                <button class="btn" onclick="uploadFile()">Загрузить и конвертировать</button>
+                <button class="btn" onclick="uploadFile()">
+                    <span class="icon">📤</span> Загрузить и конвертировать
+                </button>
 
                 <div class="status-message" id="uploadStatus"></div>
             </div>
@@ -245,8 +310,12 @@
                     <input type="text" id="sessionIdList" placeholder="Введите ID сессии" value="user123">
                 </div>
 
-                <button class="btn" onclick="loadFiles()">Загрузить список файлов</button>
-                <button class="btn btn-secondary" onclick="clearSession()">Очистить эту сессию</button>
+                <button class="btn" onclick="loadFiles()">
+                    <span class="icon">🔄</span> Загрузить список файлов
+                </button>
+                <button class="btn btn-secondary" onclick="clearSession()">
+                    <span class="icon">🗑️</span> Очистить эту сессию
+                </button>
 
                 <div id="filesList" class="files-list">
                     <div class="loading">Нажмите "Загрузить список файлов"</div>
@@ -256,7 +325,7 @@
     </div>
 
     <script>
-        const API_URL = 'http://localhost:8001';
+        const API_URL = 'http://localhost:8001'; // или 8000, в зависимости от вашего порта
 
         async function uploadFile() {
             const fileInput = document.getElementById('fileInput');
@@ -277,7 +346,7 @@
             formData.append('file', fileInput.files[0]);
 
             try {
-                showMessage(statusDiv, 'Загрузка и конвертация...', 'loading');
+                showMessage(statusDiv, '🔄 Загрузка и конвертация...', 'loading');
 
                 const response = await fetch(`${API_URL}/upload/?session_id=${encodeURIComponent(sessionId)}`, {
                     method: 'POST',
@@ -293,10 +362,10 @@
                     document.getElementById('sessionIdList').value = sessionId;
                     loadFiles();
                 } else {
-                    showMessage(statusDiv, `Ошибка: ${result.detail || 'Неизвестная ошибка'}`, 'error');
+                    showMessage(statusDiv, `❌ Ошибка: ${result.detail || 'Неизвестная ошибка'}`, 'error');
                 }
             } catch (error) {
-                showMessage(statusDiv, `Ошибка соединения: ${error.message}`, 'error');
+                showMessage(statusDiv, `❌ Ошибка соединения: ${error.message}`, 'error');
             }
         }
 
@@ -309,7 +378,7 @@
                 return;
             }
 
-            filesListDiv.innerHTML = '<div class="loading">Загрузка списка файлов...</div>';
+            filesListDiv.innerHTML = '<div class="loading">🔄 Загрузка списка файлов...</div>';
 
             try {
                 const response = await fetch(`${API_URL}/files/?session_id=${encodeURIComponent(sessionId)}`);
@@ -321,7 +390,7 @@
                 const files = await response.json();
 
                 if (files.length === 0) {
-                    filesListDiv.innerHTML = '<div class="loading">Нет загруженных файлов для этой сессии</div>';
+                    filesListDiv.innerHTML = '<div class="loading">📭 Нет загруженных файлов для этой сессии</div>';
                     return;
                 }
 
@@ -332,14 +401,14 @@
                         <div class="file-item">
                             <div class="file-info">
                                 <div class="file-name">${file.original_name}</div>
-                                <div class="file-date">Загружен: ${date}</div>
+                                <div class="file-date">📅 Загружен: ${date}</div>
                             </div>
                             <div class="file-actions">
                                 <button class="action-btn download-original" onclick="downloadOriginal('${file.id}')">
-                                    📷 Оригинал
+                                    <span class="icon">🖼️</span> Оригинал
                                 </button>
                                 <button class="action-btn download-pdf" onclick="downloadPDF('${file.id}')">
-                                    📄 PDF
+                                    <span class="icon">📄</span> PDF
                                 </button>
                             </div>
                         </div>
@@ -348,7 +417,7 @@
 
                 filesListDiv.innerHTML = html;
             } catch (error) {
-                filesListDiv.innerHTML = `<div class="error">Ошибка: ${error.message}</div>`;
+                filesListDiv.innerHTML = `<div class="error">❌ Ошибка: ${error.message}</div>`;
             }
         }
 
@@ -370,7 +439,7 @@
             }
 
             if (confirm(`Вы уверены, что хотите очистить все файлы сессии "${sessionId}"?`)) {
-                filesListDiv.innerHTML = '<div class="loading">Очистка... (Примечание: бэкенд не реализует удаление, файлы останутся в БД)</div>';
+                filesListDiv.innerHTML = '<div class="loading">🔄 Очистка... (Примечание: бэкенд не реализует удаление, файлы останутся в БД)</div>';
             }
         }
 
